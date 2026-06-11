@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="300">
+<title>DAHK Agentic OS</title>
+<style>
+:root { color-scheme: light; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Sukhumvit Set','Noto Sans Thai',sans-serif; background:#f6f7f9; color:#1a1d23; padding:24px; }
+.wrap { max-width:1080px; margin:0 auto; }
+.header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.header h1 { font-size:22px; font-weight:700; }
+.header .sub { font-size:13px; color:#6b7280; margin-top:4px; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; }
+.pill.ok { background:#e7f6ec; color:#15803d; }
+.pill.warn { background:#fef6e0; color:#b45309; }
+.pill.urgent { background:#fdebec; color:#b91c1c; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:24px; }
+.stat { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+.stat .v { font-size:26px; font-weight:700; }
+.stat .l { font-size:12px; color:#6b7280; margin-top:4px; }
+h2 { font-size:15px; font-weight:700; margin:24px 0 12px; color:#374151; }
+.agents { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:12px; }
+.agent { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+.agent.ceo { grid-column:1/-1; background:linear-gradient(135deg,#f5f3ff,#eef2ff); border-color:#c7d2fe; }
+.agent .top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.agent .name { font-weight:700; font-size:14px; }
+.agent .role { font-size:12px; color:#6b7280; margin-top:4px; font-style:italic; }
+.agent .meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tag { font-size:11px; background:#f3f4f6; color:#4b5563; border-radius:6px; padding:3px 8px; }
+.tag.model { background:#eef2ff; color:#4338ca; }
+.dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.dot.g { background:#22c55e; } .dot.y { background:#f59e0b; } .dot.gray { background:#9ca3af; }
+.agent .note { font-size:12.5px; color:#374151; margin-top:10px; background:#f9fafb; border-left:3px solid #e5e7eb; padding:8px 10px; border-radius:0 8px 8px 0; }
+.ceo .note { background:#fff; border-left-color:#818cf8; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:760px){ .cols{grid-template-columns:1fr;} }
+.panel { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+.panel h3 { font-size:13px; font-weight:700; margin-bottom:10px; }
+.panel ul { list-style:none; }
+.panel li { font-size:13px; padding:8px 0; border-bottom:1px solid #f3f4f6; display:flex; gap:8px; align-items:flex-start; }
+.panel li:last-child { border-bottom:none; }
+.empty { color:#9ca3af; font-size:13px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#6b7280; padding:8px; border-bottom:1px solid #e5e7eb; }
+td { padding:8px; border-bottom:1px solid #f3f4f6; }
+.footer { font-size:12px; color:#9ca3af; margin-top:24px; text-align:center; line-height:1.6; }
+.badge { font-size:11px; padding:2px 8px; border-radius:999px; font-weight:600; }
+.badge.on { background:#e7f6ec; color:#15803d; }
+.badge.off { background:#f3f4f6; color:#6b7280; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <h1>🤖 DAHK Agentic OS</h1>
+      <div class="sub">CEO: <b>Claude</b> · 🧠 Brain: Obsidian <code>DAHK-Brain</code> · ร้าน: DAHK / XIAOYU / BUTO / Belle / On Season</div>
+    </div>
+    <div style="text-align:right">
+      <span class="pill ok" id="statusPill"><span class="dot g"></span> กำลังโหลด…</span>
+      <div class="sub" id="updatedAt"></div>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>👑 CEO + Specialist Agents</h2>
+  <div class="agents" id="agents"></div>
+
+  <div class="cols" style="margin-top:24px">
+    <div class="panel">
+      <h3>⚠️ รอการตัดสินใจของ Joe</h3>
+      <ul id="pending"></ul>
+    </div>
+    <div class="panel">
+      <h3>🚀 Dispatched วันนี้</h3>
+      <ul id="dispatched"></ul>
+    </div>
+  </div>
+
+
+  <h2>📝 บันทึกล่าสุดจาก CEO</h2>
+  <div class="panel" id="notes"></div>
+
+  <div class="footer">
+    อัปเดตอัตโนมัติทุกเช้า 07:00 โดย CEO Orchestrator (อ่าน Obsidian vault → ตัดสินใจ → dispatch → อัปเดต dashboard)<br>
+    หน้านี้รีเฟรชอัตโนมัติทุก 5 นาที (TV mode)
+  </div>
+</div>
+
+<script>
+// ===== DASH_DATA: CEO Orchestrator เขียนทับ block นี้ทุกเช้าหลังอ่าน vault =====
+window.DASH_DATA = {
+  "updated": "2026-06-11 (bootstrap)",
+  "overall": "ok", // ok | warn | urgent
+  "overallText": "ปกติ — ระบบเริ่มต้นวันนี้",
+  "stats": [
+    { "v": "11", "l": "Agents ในระบบ" },
+    { "v": "3", "l": "Ongoing issues (เปิดอยู่)" },
+    { "v": "0", "l": "Dispatched วันนี้" },
+    { "v": "0", "l": "รอ Joe ตัดสินใจ" }
+  ],
+  "agents": [
+    { "emoji":"👑", "name":"CEO / Orchestrator (Claude)", "role":"อ่าน Obsidian memory ทุกเช้า → scan ระบบ → ตัดสินใจ dispatch agents → ส่ง briefing ให้ Joe", "schedule":"ทุกวัน 07:00", "model":"Claude Fable 5", "status":"g", "ceo":true, "note":"\"ผมอ่าน state ทั้งระบบแล้ว — วันนี้อยากให้โฟกัส content, pipeline หรือ supplier ครับ Joe?\"" },
+    { "emoji":"💬", "name":"duoke-auto-reply", "role":"ตอบแชทลูกค้า Shopee / Lazada / TikTok ผ่าน Duoke", "schedule":"ทุก 5 นาที 06:00-00:00", "model":"Claude", "status":"gray", "note":"standby — ยังไม่ตั้ง schedule" },
+    { "emoji":"📦", "name":"bigseller-daily-restock-alert", "role":"รายงานสต๊อกที่ต้องสั่งจีน → กลุ่ม Supplychain", "schedule":"จ-ศ 09:00", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"🚚", "name":"bigseller-freight-missing-check", "role":"หา PO ที่ยังไม่ปิดและค่าส่ง = 0 แล้วแจ้ง Joe", "schedule":"ทุกวัน 08:00", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"⚖️", "name":"check-tiktok-appeal-status", "role":"ตรวจสถานะโต้แย้งการละเมิด TikTok Shop (DAHK)", "schedule":"ทุกเช้า", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"📈", "name":"check-tiktok-gmvmax-case-daily", "role":"เช็คเคส GMV Max #4121590 + สรุปไทยให้บอส", "schedule":"ทุกวัน", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"🏭", "name":"alibaba-supplier-chat", "role":"อ่าน/เปรียบเทียบ/ตอบซัพพลายเออร์ Alibaba", "schedule":"on demand", "model":"Claude", "status":"gray", "note":"เปิดอยู่: รอคำตอบ Wendy Dou (USD 1.60/pc)" },
+    { "emoji":"🎯", "name":"dahk-kol-find-send-palm", "role":"หา KOL TikTok → Excel → ส่ง Palm ใน Google Chat", "schedule":"on demand", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"🔧", "name":"stock-in-defective", "role":"ลง Stock-In ของเสียเข้า BigSeller จากรูปนับสต๊อก", "schedule":"on demand", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"🧾", "name":"shopee-monthly-expense-pdf", "role":"รายงานคำสั่งซื้อ Shopee รายเดือนส่งบัญชี (PDF/Excel)", "schedule":"ต้นเดือน", "model":"Claude", "status":"gray", "note":"standby" },
+    { "emoji":"🗣️", "name":"joe-voice", "role":"อ่านทุกข้อความ (Alibaba/WeChat/Google Chat) + draft reply เสียง Joe", "schedule":"on demand", "model":"Claude", "status":"gray", "note":"standby" }
+  ],
+  "pending": [],
+  "dispatched": [],
+  "notes": "Vault สร้างวันนี้ (bootstrap) — run จริงครั้งแรกพรุ่งนี้ 07:00 · Ongoing: GMV Max #4121590 · Ticket #4098473 · Wendy Dou รอคำตอบ"
+};
+// ===== END DASH_DATA =====
+
+const D = window.DASH_DATA;
+const pill = document.getElementById('statusPill');
+const cls = D.overall === 'urgent' ? 'urgent' : D.overall === 'warn' ? 'warn' : 'ok';
+const dot = D.overall === 'urgent' ? 'y' : D.overall === 'warn' ? 'y' : 'g';
+pill.className = 'pill ' + cls;
+pill.innerHTML = '<span class="dot ' + dot + '"></span> ' + D.overallText;
+document.getElementById('updatedAt').textContent = 'อัปเดต: ' + D.updated;
+
+document.getElementById('stats').innerHTML = D.stats.map(s =>
+  '<div class="stat"><div class="v">' + s.v + '</div><div class="l">' + s.l + '</div></div>').join('');
+
+document.getElementById('agents').innerHTML = D.agents.map(a =>
+  '<div class="agent' + (a.ceo ? ' ceo' : '') + '">' +
+    '<div class="top"><div class="name">' + a.emoji + ' ' + a.name + '</div><span class="dot ' + a.status + '"></span></div>' +
+    '<div class="role">' + a.role + '</div>' +
+    '<div class="meta"><span class="tag model">' + a.model + '</span><span class="tag">⏰ ' + a.schedule + '</span></div>' +
+    (a.note ? '<div class="note">' + a.note + '</div>' : '') +
+  '</div>').join('');
+
+function fillList(id, items, emptyText) {
+  const el = document.getElementById(id);
+  el.innerHTML = items.length
+    ? items.map(i => '<li>• ' + i + '</li>').join('')
+    : '<li class="empty">' + emptyText + '</li>';
+}
+fillList('pending', D.pending, 'ไม่มี — ทุกอย่างอยู่ในกรอบที่ agent ตัดสินใจเองได้');
+fillList('dispatched', D.dispatched, 'ยังไม่มีการ dispatch วันนี้');
+document.getElementById('notes').innerHTML = '<span style="font-size:13px;line-height:1.7">' + D.notes + '</span>';
+
+
+</script>
+</body>
+</html>
